@@ -693,7 +693,7 @@ window.adminUpdatePayment = function() {
 }
 
 // =========================================================
-// 🚗 ระบบจัดการกลุ่มรถ และ ค่าใช้จ่ายเดินทาง
+// ระบบจัดการกลุ่มรถ และ ค่าใช้จ่ายเดินทาง
 // =========================================================
 window.manageTravelBill = function() {
     const currentUser = JSON.parse(localStorage.getItem('currentUser')) || {};
@@ -752,7 +752,7 @@ window.manageTravelBill = function() {
                 
                 // หาชื่อคนที่ "ไม่ได้ถูกเลือก" เพื่อส่งไปใส่ใน excluded ของหลังบ้าน
                 let excluded = membersData.filter(m => !selected.includes(m.name)).map(m => m.name);
-                return { action: 'createCarGroup', tripId: localStorage.getItem('currentTripId'), carName: `🚗 ${carName}`, excluded: excluded };
+                return { action: 'createCarGroup', tripId: localStorage.getItem('currentTripId'), carName: `${carName}`, excluded: excluded };
             }
         }).then(result => {
             if(result.isConfirmed) submitTravelData(result.value);
@@ -831,7 +831,7 @@ window.manageTravelBill = function() {
                 if(icon === 'bi-cup-hot') typeName = "กาแฟ/เครื่องดื่ม";
                 if(icon === 'bi-shop') typeName = "เสบียง/มินิมาร์ท";
                 
-                let cleanCarName = myCar.name.replace('🚗 ', ''); // ลบไอคอนออกจากชื่อรถเดิม
+                let cleanCarName = myCar.name.replace(icon, ''); // ลบไอคอนออกจากชื่อรถเดิม
                 let fullName = note ? `${typeName} (${note})` : `${typeName} (${cleanCarName})`;
                 
                 return { 
