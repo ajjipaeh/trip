@@ -853,7 +853,7 @@ window.manageTravelBill = function() {
 
 // ฟังก์ชันส่งข้อมูลเดินทางไปที่เซิร์ฟเวอร์
 function submitTravelData(payload) {
-    Swal.fire({ title: 'กำลังบันทึกข้อมูลรถ...', html: 'รอสักครู่นะครับ 🚗💨', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    Swal.fire({ title: 'กำลังบันทึกข้อมูล...', html: 'รอสักครู่นะครับ 💨', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
     
     fetch(API_URL, { method: 'POST', body: JSON.stringify(payload), redirect: 'follow' })
     .then(r => r.json())
