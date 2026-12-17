@@ -769,12 +769,12 @@ window.manageTravelBill = function() {
                     <label class="small fw-bold text-muted mb-2">ประเภทค่าใช้จ่าย</label>
                     <div class="d-flex flex-wrap gap-2 justify-content-center">
                         <label class="btn btn-primary text-white p-2 rounded-3 travel-type-btn shadow-sm" style="width: 70px;">
-                            <input type="radio" name="travelType" value="bi-fuel-pump" class="d-none" checked>
-                            <i class="bi bi-fuel-pump fs-4 d-block"></i><small style="font-size: 0.7rem;">น้ำมัน</small>
-                        </label>
-                        <label class="btn btn-outline-secondary p-2 rounded-3 travel-type-btn" style="width: 70px;">
                             <input type="radio" name="travelType" value="bi-ticket-perforated" class="d-none" checked>
                             <i class="bi bi-ticket-perforated fs-4 d-block"></i><small style="font-size: 0.7rem;">ค่าตั๋ว</small>
+                        </label>
+                        <label class="btn btn-outline-secondary p-2 rounded-3 travel-type-btn" style="width: 70px;">
+                            <input type="radio" name="travelType" value="bi-fuel-pump" class="d-none">
+                            <i class="bi bi-fuel-pump fs-4 d-block"></i><small style="font-size: 0.7rem;">น้ำมัน</small>
                         </label>
                         <label class="btn btn-outline-secondary p-2 rounded-3 travel-type-btn" style="width: 70px;">
                             <input type="radio" name="travelType" value="bi-signpost-split" class="d-none">
