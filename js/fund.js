@@ -773,6 +773,10 @@ window.manageTravelBill = function() {
                             <i class="bi bi-fuel-pump fs-4 d-block"></i><small style="font-size: 0.7rem;">น้ำมัน</small>
                         </label>
                         <label class="btn btn-outline-secondary p-2 rounded-3 travel-type-btn" style="width: 70px;">
+                            <input type="radio" name="travelType" value="bi-ticket-perforated" class="d-none" checked>
+                            <i class="bi bi-ticket-perforated fs-4 d-block"></i><small style="font-size: 0.7rem;">ค่าตั๋ว</small>
+                        </label>
+                        <label class="btn btn-outline-secondary p-2 rounded-3 travel-type-btn" style="width: 70px;">
                             <input type="radio" name="travelType" value="bi-signpost-split" class="d-none">
                             <i class="bi bi-signpost-split fs-4 d-block"></i><small style="font-size: 0.7rem;">ทางด่วน</small>
                         </label>
@@ -826,6 +830,7 @@ window.manageTravelBill = function() {
                 
                 // แปลงไอคอนเป็นชื่อหัวข้อ
                 let typeName = "ค่าเดินทาง";
+                if(icon === 'bi-ticket-perforated') typeName = "ค่าตั๋ว";
                 if(icon === 'bi-fuel-pump') typeName = "น้ำมัน";
                 if(icon === 'bi-signpost-split') typeName = "ทางด่วน";
                 if(icon === 'bi-cup-hot') typeName = "กาแฟ/เครื่องดื่ม";
