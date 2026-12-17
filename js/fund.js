@@ -279,7 +279,7 @@ function renderFundData() {
     let htmlTravel = ""; 
 
     if (myCars.length === 0) {
-        expenseListTravel.innerHTML = '<div class="text-center text-muted small py-3">คุณยังไม่มีกลุ่มรถ หรือบิลค่าเดินทาง 🚗</div>';
+        expenseListTravel.innerHTML = '<div class="text-center text-muted small py-3">คุณยังไม่มีกลุ่ม หรือบิลอื่นๆ</div>';
     } else {
         myCars.forEach((car, idx) => {
             let peopleInCarCount = membersData.filter(m => m.isActive && !car.excluded.includes(m.name)).length;
@@ -721,20 +721,20 @@ window.manageTravelBill = function() {
         `).join('');
 
         Swal.fire({
-            title: '🚗 สร้างกลุ่มรถของคุณ',
+            title: 'สร้างบิลย่อย',
             html: `
                 <div class="text-start mb-3">
-                    <label class="small fw-bold text-muted mb-1">ตั้งชื่อรถ</label>
-                    <input type="text" id="new-car-name" class="form-control" placeholder="เช่น รถแป๊ะ, คันที่ 1">
+                    <label class="small fw-bold text-muted mb-1">ชื่อประเภท</label>
+                    <input type="text" id="new-car-name" class="form-control" placeholder="เช่น ค่าเดินทาง, ค่าน้ำมัน">
                 </div>
                 <div class="text-start mb-2">
-                    <label class="small fw-bold text-muted mb-1">เลือกสมาชิกร่วมรถ (รวมตัวเอง)</label><br>
+                    <label class="small fw-bold text-muted mb-1">เลือกสมาชิกกลุ่ม (รวมตัวเอง)</label><br>
                     <div class="d-flex flex-wrap">${membersHTML}</div>
                 </div>
                 <small class="text-danger">*สร้างแล้วห้ามย้ายกลุ่ม หรือสร้างซ้อนนะจ๊ะ!</small>
             `,
             showCancelButton: true,
-            confirmButtonText: 'สร้างกลุ่มรถ',
+            confirmButtonText: 'ตกลง',
             cancelButtonText: 'ยกเลิก',
             didOpen: () => {
                 document.querySelectorAll('.car-member-checkbox').forEach(chk => {
