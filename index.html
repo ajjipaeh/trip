@@ -17,6 +17,9 @@
     <link rel="stylesheet" href="css/style.css">
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 </head>
 <body>
 
@@ -242,30 +245,38 @@
                     <div id="fund-personal-card" class="glass-card p-4 mb-4 text-center border-0 shadow-sm" style="background: linear-gradient(135deg, var(--color-4), #f8cdda); color: white;">
                         <h6 class="mb-1 opacity-75">ยอดของคุณ <span id="fund-user-name" class="fw-bold">...</span></h6>
                         <h1 class="display-4 fw-bold mb-1" id="fund-personal-remain">฿0</h1>
-                        <p class="small mb-2">ที่ต้องทำรายการ</p>
-                        
-                        <!-- ป้ายบอกเดดไลน์ -->
+                        <p class="small mb-2" id="fund-personal-remain-label">ค้างชำระรวม (กองกลาง + กลุ่มย่อย)</p>
+
+                        <!-- ป้ายบอกเดดไลน์กองกลาง -->
                         <div class="badge bg-white text-danger mb-3 rounded-pill px-3 py-2 shadow-sm">
-                            <i class="bi bi-calendar-x"></i> เดดไลน์รอบนี้: <span id="fund-due-date">-</span>
+                            <i class="bi bi-calendar-x"></i> เดดไลน์กองกลาง: <span id="fund-due-date">-</span>
                         </div>
-                        
+
                         <div class="progress bg-white bg-opacity-25" style="height: 8px;">
                             <div id="fund-personal-progress" class="progress-bar bg-white" role="progressbar" style="width: 0%;"></div>
                         </div>
                         <div class="d-flex justify-content-between mt-2 small fw-bold mb-3">
-                            <span>จ่ายแล้ว: ฿<span id="fund-personal-paid">0</span></span>
-                            <span>ยอดรวม: ฿<span id="fund-personal-total">0</span></span>
+                            <span>จ่ายแล้วรวม: ฿<span id="fund-personal-paid">0</span></span>
+                            <span>ยอดรวมของคุณ: ฿<span id="fund-personal-total">0</span></span>
                         </div>
 
-                        <!-- ปุ่มแจ้งโอนเงิน (ฟีเจอร์ใหม่) -->
-                        <button class="btn btn-light text-danger fw-bold rounded-pill w-75 shadow-sm" onclick="notifyPayment()">
-                            <i class="bi bi-receipt"></i> แจ้งโอนเงิน (แนบสลิป)
+                        <!-- กล่องแยกยอดค้าง กองกลาง vs กลุ่มย่อย / รายชื่อที่ต้องจ่าย / เพื่อนที่ยังติดคุณ -->
+                        <div id="fund-personal-breakdown" class="bg-white text-dark rounded-3 p-3 text-start shadow-sm mb-3 d-none">
+                            <!-- JS จะสร้างรายละเอียดใส่ตรงนี้ -->
+                        </div>
+
+                        <!-- ปุ่มแจ้งโอนเงิน (กำกับชัดว่าเฉพาะกองกลางหลัก) -->
+                        <button class="btn btn-light text-danger fw-bold rounded-pill w-100 shadow-sm" style="max-width: 300px;" onclick="notifyPayment()">
+                            <i class="bi bi-receipt"></i> แจ้งโอนเงินกองกลาง (แนบสลิป)
                         </button>
                     </div>
 
                     <!-- 2. บิลแจกแจงรายละเอียดค่าใช้จ่าย (Breakdown) -->
                     <div class="glass-card p-3 mb-4">
                         
+                        <!-- 2.0 กล่องกระเป๋าเงินกองกลาง + ปุ่มเปิดคิวตรวจสลิป (JS จะสร้างเนื้อหาให้) -->
+                        <div id="fund-cashflow-card" class="mb-3"></div>
+
                         <!-- ส่วนที่ 2.1 กองกลางหลัก -->
                         <div class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-2">
                             <div>
@@ -281,36 +292,43 @@
                             <!-- รายการหลักจะถูกสร้างด้วย JS -->
                         </div>
 
-                        <!-- ส่วนที่ 2.2 ค่าเดินทาง (แยกตามคันรถ) -->
+                        <!-- ส่วนที่ 2.2 บิลกลุ่มย่อย -->
                         <div class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-2">
                             <h6 class="fw-bold mb-0 text-primary"><i class="bi bi-receipt"></i> บิลกลุ่มย่อย</h6>
-                            <button class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm" onclick="manageTravelBill()">
-                                <i class="bi bi-plus-lg"></i>
+                            <button class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm" onclick="openSubGroupModal()">
+                                <i class="bi bi-plus-lg"></i> สร้างกลุ่ม
                             </button>
                         </div>
                         <div id="fund-expense-list-travel">
-                            <!-- รายการเดินทางจะถูกสร้างด้วย JS -->
+                            <!-- รายการกลุ่มย่อยจะถูกสร้างด้วย JS -->
                         </div>
 
                         <!-- สรุปยอดรวมด้านล่างสุด -->
-                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top fw-bold text-dark">
-                            <span>รวมยอดทั้งหมด</span>
-                            <span class="text-danger fs-5">฿<span id="fund-total-owed-display">0</span></span>
+                        <div class="mt-3 pt-3 border-top">
+                            <div class="d-flex justify-content-between align-items-start fw-bold text-dark">
+                                <div>
+                                    <span>รวมยอดส่วนของคุณทั้งหมด</span>
+                                    <div id="fund-total-owed-subtext" class="small fw-normal text-muted" style="font-size: 0.72rem;">กองกลาง ฿0 + กลุ่มย่อย ฿0</div>
+                                </div>
+                                <span class="text-danger fs-5">฿<span id="fund-total-owed-display">0</span></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-start mt-2 pt-2 border-top fw-bold text-secondary small">
+                                <div>
+                                    <span>💸 ทริปนี้ใช้เงินรวมทั้งสิ้น (ไม่รวมเงินประกัน)</span>
+                                    <div id="fund-grand-total-subtext" class="fw-normal text-muted" style="font-size: 0.7rem;">กองกลาง ฿0 + กลุ่มย่อย ฿0</div>
+                                </div>
+                                <span class="text-dark">฿<span id="fund-grand-total">0</span></span>
+                            </div>
                         </div>
-                        <!-- เพิ่มสถิตินี้เข้าไป -->
-                        <!-- <div class="d-flex justify-content-between align-items-center mt-1 pt-2 border-top fw-bold text-secondary small">
-                            <span>💸 ทริปนี้ใช้เงินรวมไปแล้วทั้งสิ้น</span>
-                            <span>฿<span id="fund-grand-total">0</span></span>
-                        </div> -->
-                        
                     </div>
 
                     <!-- 3. QR Code สำหรับโอนเงิน -->
-                    <div class="glass-card p-3 mb-4 text-center">
+                    <!-- <div class="glass-card p-3 mb-4 text-center">
                         <h6 class="fw-bold mb-2"><i class="bi bi-qr-code-scan"></i> สแกนจ่าย</h6>
                         <img src="img/payment.jpg" alt="QR Code" class="img-fluid rounded-3 mb-2" style="max-width: 150px; border: 2px solid var(--color-1);">
                         <p class="small text-muted mb-0">กสิกรไทย: 040-3-71573-5 <br> อัจจิมา เมืองโคตร</p>
-                    </div>
+                    </div> -->
 
                     <!-- 4. พื้นที่สำหรับแอดมิน (แป๊ะเท่านั้นที่เห็น) -->
                     <div id="admin-controls" class="glass-card p-3 mb-4 d-none border-primary border-2">
