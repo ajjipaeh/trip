@@ -1564,7 +1564,7 @@ function renderFundData() {
         `;
     });
     expenseListMain.innerHTML = htmlMain || '<div class="text-center text-muted small py-3">ยังไม่มีบิลกองกลางหลัก</div>';
-    
+
     const btnAddMain = document.getElementById('btn-add-main-bill');
     if (btnAddMain) {
         if (isFinanceManager) btnAddMain.classList.remove('d-none');
@@ -1779,51 +1779,57 @@ function renderFundData() {
         let opacity = "1";
 
         if (!member.isActive) {
-            statusBadge = `<span class="badge bg-secondary-subtle text-secondary rounded-pill">ยกเลิกทริป</span>`;
+            statusBadge = `<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill text-nowrap flex-shrink-0" style="font-size: 0.72rem;">ยกเลิกทริป</span>`;
             opacity = "0.5";
         } else {
             if (memRemain < 0) {
-                statusBadge = `<span class="badge bg-info-subtle text-info rounded-pill">ได้คืน ฿${Math.abs(memRemain).toLocaleString()}</span>`;
+                statusBadge = `<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill text-nowrap flex-shrink-0" style="font-size: 0.72rem;">ได้คืน ฿${Math.abs(memRemain).toLocaleString()}</span>`;
             } else if (memRemain === 0 && memFin.totalOwed > 0) {
-                statusBadge = `<span class="badge bg-success-subtle text-success rounded-pill">กองกลางครบ</span>`;
+                statusBadge = `<span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill text-nowrap flex-shrink-0" style="font-size: 0.72rem;">กองกลางครบ</span>`;
             } else {
-                statusBadge = `<span class="badge bg-warning-subtle text-warning-emphasis rounded-pill">กองกลางค้าง ฿${memRemain.toLocaleString()}</span>`;
+                statusBadge = `<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill text-nowrap flex-shrink-0" style="font-size: 0.72rem;">กองกลางค้าง ฿${memRemain.toLocaleString()}</span>`;
             }
 
             if (memFin.pendingPaid > 0) {
-                subBadge += `<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill" style="font-size: 0.68rem;">รอตรวจ ฿${memFin.pendingPaid.toLocaleString()}</span>`;
+                subBadge += `<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill text-nowrap" style="font-size: 0.68rem;">รอตรวจ ฿${memFin.pendingPaid.toLocaleString()}</span>`;
             }
             if (memFin.reimbursePending > 0) {
-                subBadge += `<span class="badge bg-info-subtle text-info-emphasis rounded-pill" style="font-size: 0.68rem;">รอเบิกคืน ฿${memFin.reimbursePending.toLocaleString()}</span>`;
+                subBadge += `<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill text-nowrap" style="font-size: 0.68rem;">รอเบิกคืน ฿${memFin.reimbursePending.toLocaleString()}</span>`;
             }
             if (memSub.remainTotal > 0) {
-                subBadge += `<span class="badge bg-danger-subtle text-danger rounded-pill" style="font-size: 0.68rem;">บิลย่อยค้าง ฿${memSub.remainTotal.toLocaleString()}</span>`;
+                subBadge += `<span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill text-nowrap" style="font-size: 0.68rem;">บิลย่อยค้าง ฿${memSub.remainTotal.toLocaleString()}</span>`;
             } else if (memSub.totalShare > 0) {
-                subBadge += `<span class="badge bg-success-subtle text-success rounded-pill" style="font-size: 0.68rem;">บิลย่อยครบ</span>`;
+                subBadge += `<span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill text-nowrap" style="font-size: 0.68rem;">บิลย่อยครบ</span>`;
             }
             if (memSub.receivableTotal > 0) {
-                subBadge += `<span class="badge bg-primary-subtle text-primary rounded-pill" style="font-size: 0.68rem;">รอรับคืน ฿${memSub.receivableTotal.toLocaleString()}</span>`;
+                subBadge += `<span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill text-nowrap" style="font-size: 0.68rem;">รอรับคืน ฿${memSub.receivableTotal.toLocaleString()}</span>`;
             }
         }
 
         let borderStyle = member.name === userName ? "border-left: 4px solid var(--color-4);" : "";
-        let offsetHint = memFin.offsetCredit > 0 ? ` <span class="text-success">(หักกลบ ฿${memFin.offsetCredit.toLocaleString()})</span>` : '';
+        let offsetHint = memFin.offsetCredit > 0 ? ` <span class="text-success text-nowrap">(หักกลบ ฿${memFin.offsetCredit.toLocaleString()})</span>` : '';
 
         htmlMembers += `
-            <div class="glass-card p-3 d-flex justify-content-between align-items-center mb-2 shadow-sm gap-2" style="opacity: ${opacity}; ${borderStyle}">
+            <div class="glass-card p-3 mb-2 shadow-sm" style="opacity: ${opacity}; ${borderStyle}">
                 <div class="d-flex align-items-center gap-3">
                     <div class="bg-light border rounded-circle d-flex align-items-center justify-content-center fw-bold text-secondary flex-shrink-0" style="width: 45px; height: 45px; overflow: hidden;">
-                        ${member.img ? `<img src="${member.img}" style="width: 100%; height: 100%; object-fit: cover;">` : escapeHtml(member.name.substring(0, 1))}
+                        ${member.img ? `<img src="${escapeHtml(member.img)}" style="width: 100%; height: 100%; object-fit: cover;">` : escapeHtml(member.name.substring(0, 1))}
                     </div>
-                    <div>
-                        <h6 class="mb-0 fw-bold ${member.name === userName ? 'text-danger' : ''} ${!member.isActive ? 'text-decoration-line-through' : ''}">${escapeHtml(member.name)}</h6>
-                        <small class="text-muted">กองกลาง: ฿${memSettled.toLocaleString()} / ฿${memFin.totalOwed.toLocaleString()}${offsetHint}</small>
+                    <div class="flex-grow-1" style="min-width: 0;">
+                        <div class="d-flex justify-content-between align-items-center gap-2">
+                            <h6 class="mb-0 fw-bold text-truncate ${member.name === userName ? 'text-danger' : ''} ${!member.isActive ? 'text-decoration-line-through' : ''}" style="min-width: 0;">${escapeHtml(member.name)}</h6>
+                            ${statusBadge}
+                        </div>
+                        <small class="d-block text-muted mt-1" style="line-height: 1.35;">
+                            กองกลาง: <span class="text-nowrap">฿${memSettled.toLocaleString()} / ฿${memFin.totalOwed.toLocaleString()}</span>${offsetHint}
+                        </small>
                     </div>
                 </div>
-                <div class="d-flex flex-column align-items-end gap-1 flex-shrink-0">
-                    ${statusBadge}
-                    ${subBadge ? `<div class="d-flex flex-wrap justify-content-end gap-1">${subBadge}</div>` : ''}
-                </div>
+                ${subBadge ? `
+                    <div class="d-flex flex-wrap gap-1 mt-2 pt-2 border-top">
+                        ${subBadge}
+                    </div>
+                ` : ''}
             </div>
         `;
     });
